@@ -141,10 +141,22 @@ Pick the lowest-ID task whose dependencies are all **Done** and whose `Owns` set
 | SW-T16 | 12 | extend `nilcore report` (swarm report/matrix/json) | SW-T06 | `cmd/nilcore/report.go` | shipped |
 | SW-T17 | 12 | `nilcore swarm` subcommand + `buildSwarm` | SW-T13..T16, SW-T08 | `cmd/nilcore/{swarm.go,main.go}` | shipped |
 | SW-T18 | 12 | Promotion into the canonical DAG | SW-T17 | `docs/{TASKS,ARCHITECTURE}.md`, `CLAUDE.md`, `CHANGELOG.md`, `README.md` | **contract** |
+| P17-T00 | 17 | Promote the end-to-end audit remediation program | — | `docs/TASKS.md`, `docs/ROADMAP-PHASE-17.md`, `CHANGELOG.md` | **contract · solo · operator-authorized bootstrap** |
+| P17-T01 | 17 | Fail-closed, durable, complete audit trail | P17-T00 | `internal/{eventlog,agent,backend,super,session,server,project}/`, `cmd/nilcore/`, `docs/ARCHITECTURE.md` (`backend.go` read-only) | **I5 contract · solo** |
+| P17-T02 | 17 | Same-snapshot authenticated verification-cache reuse | P17-T01 | `internal/verify/vcache/`, `docs/ARCHITECTURE.md` | **I2 contract · solo** |
+| P17-T03 | 17 | Authoritative graduated-approval dollar accounting | P17-T01, P17-T02, P17-T04 | `internal/{policy,graapprove,meter,budget,blastbudget,project,forge}/`, `cmd/nilcore/`, `docs/ARCHITECTURE.md` | **policy contract · solo** |
+| P17-T04 | 17 | Reproducible sandbox images + image CI/supply chain | P17-T02 | `images/sandbox/`, `images/sandbox-desktop/`, `.github/workflows/`, `test/sandbox-image-e2e.sh` | immutable/offline build proof |
+| P17-T05 | 17 | Runnable immutable defaults + truthful sandbox doctor | P17-T03, P17-T04 | `internal/{onboard,sandbox,secrets}/`, `cmd/nilcore/`, `.github/workflows/`, `docs/{ARCHITECTURE,PREREQUISITES}.md` | **config/I3 contract · solo** |
+| P17-T06 | 17 | Namespace least-visibility + enforced egress | P17-T05 | `internal/sandbox/`, `cmd/nilcore/`, `.github/workflows/`, `docs/ARCHITECTURE.md` | **I4 contract · solo** |
+| P17-T07 | 17 | Decompose front-door and native-loop hotspots | P17-T01, P17-T03, P17-T06 | `cmd/nilcore/`, `internal/backend/` (`backend.go` read-only) | behavior/contract preserving |
+| P17-T08 | 17 | Verification-depth, fuzz, race, coverage, performance, and provider gates | P17-T01..T07 | `.github/workflows/`, `test/`, `eval/quality/` | proof-only; production source read-only |
+| P17-T09 | 17 | Architecture/docs and technical closure audit | P17-T01..T08 | `docs/{TASKS,ARCHITECTURE,PREREQUISITES,REFERENCE,ROADMAP-PHASE-17}.md`, `README.md`, `STATE.md`, `SECURITY.md`, `CHANGELOG.md` | **contract · solo** |
+| P17-T10 | 17 | Prepare staged RC publication + install-attestation gate | P17-T09 | `.github/workflows/release.yml`, `test/release-p17-e2e.sh`, `docs/ROADMAP-PHASE-17.md`, `CHANGELOG.md` | RC publication remains pending |
+| P17-T11 | 17 | Attest candidate, close implementation queue, hand off final release | P17-T10 | `docs/{TASKS,ROADMAP-PHASE-17,REFERENCE}.md`, `README.md`, `STATE.md`, `SECURITY.md`, `CHANGELOG.md` | **contract · solo · last · release pending** |
 
 > **First wave:** only `P0-T01` and `P0-T02` are eligible at the start, and `P0-T02` is solo (it may touch the whole tree to get the build green). Once `P0-T02` is Done, the tree opens up: `P0-T03`, `P1-T01`, `P2-T01`, `P2-T06`, `P4-T01` become eligible in parallel.
 
-> **Later phases:** Phases 0–6 (56 tasks) shipped at `[0.1.0]`. **Phase 7** (portability — host-native namespace + Landlock sandbox) shipped; its specs are in the section below. **Phase 8** (full multi-agent concurrency) is **shipped** — dynamic-wave async dispatch, tracked in its own design doc (`docs/CONCURRENCY.md`). **Phase 9** (behavioral verification & event-driven autonomy, promoted from `docs/UPGRADE-PATH.md` Tier 1) is **shipped**. **Phase 10** (context depth, trusted steering & distribution, promoted from Tier 2) is **shipped**. **Phase 11** (verifier-backed artifact factory) is **shipped** (`docs/ROADMAP-EVIDENCE-ARTIFACTS.md`). **Phase 12** (verified swarm mode — the bounded in-process `nilcore swarm` surface over the Phase-11 spine) is **shipped**, tracked in its own design doc (`docs/SWARM.md`). **Phase 13** (model-driven work-routing + earned multi-backend Trust-Ledger selection) is **shipped** (`[1.1.0]`). **Phase 14** (agentic browser use — `nilcore browse`) and **Phase CU** (desktop computer use — `nilcore desktop`, Path B + native Path A, plus the native-macOS host-control tier) are **shipped**, tracked in `docs/ROADMAP-BROWSER-USE.md` · `docs/ROADMAP-COMPUTER-USE.md` · `docs/ROADMAP-COMPUTER-USE-DARWIN.md`. **Phase 15** (OpenAI/OpenRouter/openai-compatible provider upgrade) is **complete**, including the web-search wave (PR #65) and hermetic provider compatibility evals (P15-T13, PR #105) (`docs/ROADMAP-PROVIDERS.md`). The external-infrastructure tier (`EXT-01..08`) is registered under "External infrastructure — GATED" below — it is **not** eligible work and stays blocked behind the thesis gate in `docs/ROADMAP-EXTERNAL-INFRA.md` §0. `docs/UPGRADE-PATH.md` holds the deep rationale + file:line sourcing for Phases 9–10 and the gated tier.
+> **Later phases:** Phases 0–6 (56 tasks) shipped at `[0.1.0]`. **Phase 7** (portability — host-native namespace + Landlock sandbox) shipped; its specs are in the section below. **Phase 8** (full multi-agent concurrency) is **shipped** — dynamic-wave async dispatch, tracked in its own design doc (`docs/CONCURRENCY.md`). **Phase 9** (behavioral verification & event-driven autonomy, promoted from `docs/UPGRADE-PATH.md` Tier 1) is **shipped**. **Phase 10** (context depth, trusted steering & distribution, promoted from Tier 2) is **shipped**. **Phase 11** (verifier-backed artifact factory) is **shipped** (`docs/ROADMAP-EVIDENCE-ARTIFACTS.md`). **Phase 12** (verified swarm mode — the bounded in-process `nilcore swarm` surface over the Phase-11 spine) is **shipped**, tracked in its own design doc (`docs/SWARM.md`). **Phase 13** (model-driven work-routing + earned multi-backend Trust-Ledger selection) is **shipped** (`[1.1.0]`). **Phase 14** (agentic browser use — `nilcore browse`) and **Phase CU** (desktop computer use — `nilcore desktop`, Path B + native Path A, plus the native-macOS host-control tier) are **shipped**, tracked in `docs/ROADMAP-BROWSER-USE.md` · `docs/ROADMAP-COMPUTER-USE.md` · `docs/ROADMAP-COMPUTER-USE-DARWIN.md`. **Phase 15** (OpenAI/OpenRouter/openai-compatible provider upgrade) is **complete**, including the web-search wave (PR #65) and hermetic provider compatibility evals (P15-T13, PR #105) (`docs/ROADMAP-PROVIDERS.md`). **Phase 17** is the active, operator-authorized end-to-end audit-remediation program (`docs/ROADMAP-PHASE-17.md`); only `P17-T00` is eligible until its serialized promotion merges. The external-infrastructure tier (`EXT-01..08`) is registered under "External infrastructure — GATED" below — it is **not** eligible work and stays blocked behind the thesis gate in `docs/ROADMAP-EXTERNAL-INFRA.md` §0. `docs/UPGRADE-PATH.md` holds the deep rationale + file:line sourcing for Phases 9–10 and the gated tier.
 
 > **Deferred items D1–D4 shipped:** the four formerly-deferred items in `docs/IMPLEMENTATION-PLANS.md` are now implemented + merged — **D1** behavioral verification (sandboxed headless browser, the `browser_view` tool + the pure-Go `nilcore-browser` driver, composite verifier opt-in via `NILCORE_BROWSER_VERIFY`), **D2** semantic code search (content-hash-cached pure-Go HNSW, opt-in via `NILCORE_EMBED_KEY`), **D3** multi-language code intelligence (a language-parser seam + pure-Go, CGO-free Python, TS/JS, and Rust backends — not tree-sitter; the seam was broadened to four backends / nine extensions by R2), and **D4** the gated draft PR (`watch --open-pr` / `schedule --open-pr` via `internal/forge`, only after the human gate). All four are additive, opt-in, and pure stdlib — no new module was added (HNSW, the multi-language parser backends, the embedder, the browser driver incl. its pure-Go CDP client, and forge are all stdlib), so the core dependency count in the default binary stays at exactly **two** (pure-Go SQLite + `golang.org/x/sys`); the Charm TUI stack (3 modules) still links **only** under `make tui`. I6 holds; `CGO_ENABLED=0` across the release matrix. Invariants I1–I7 all hold unchanged.
 
@@ -991,6 +1003,173 @@ reflects the new vendor, the web-search `BuiltinTool` variant, the native drop-o
 ## Phase 16 — closing the loop on the agent's own evidence
 
 > **Status (shipped — Pillars 1–7, default-off/opt-in/invariant-preserving):** Full plan + per-task specs in [`docs/ROADMAP-CLOSED-LOOP.md`](ROADMAP-CLOSED-LOOP.md); the §0 relaxation decisions are recorded in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) §"Closed-loop autonomy". NilCore now consumes its own verifier-judged audit trail to route, plan, gate, and improve itself. **Pillar 1 (EXP):** one derived, rebuildable experience projection over the log (`internal/experience` — `Reader`/`OverLog`/`OverStore`/`Projector`, kept warm by an optional `eventlog.Log.OnAppend` hook behind `NILCORE_EXPERIENCE`) + the `internal/capability` descriptor; `nilcore experience`/`capability` read views. **Pillar 2 (RTE):** a nil-safe `agent.TrustOracle` (`NILCORE_TRUST_DEFAULT=1`) that orders/prunes/sizes candidacy by learned per-class evidence — the verifier still judges every race (I2). **Pillar 3 (LRN):** `nilcore lessons` + auto-fold distilled verifier-failure scars into memory (`NILCORE_LESSONS`); a chain-verified content-hash verify cache (`NILCORE_VCACHE`) wired into the build loop. **Pillar 4 (SIF):** the self-improvement flywheel (`nilcore flywheel [--once]` + an optional serve cadence behind `NILCORE_FLYWHEEL`; `docs/ROADMAP-SELF-IMPROVEMENT.md`) — verified + human-gated, never edits the verifier of record; auto-merge is a SEPARATE double opt-in (`NILCORE_SELFIMPROVE_AUTOAPPROVE`). **Pillar 5 (GAA) — the headline:** graduated auto-approval (`internal/graapprove.GradedApprover` wraps the human gate; earned trust + operator envelope) on every surface (run/build/serve/watch/schedule); the preset blast-radius values + the never-main/prod rule are recorded in ARCHITECTURE. **Pillar 6 (BR):** the four-axis `internal/blastbudget` runtime fence (hosts · irreversible · sandbox wall · per-UTC-day $) threaded into the egress proxy, the sandbox, and the gate; `-blast-radius off|tight|standard`; the per-day $ window rebuilds from the log on boot. **Pillar 7 (AUTO):** the autonomy daemon (`internal/autosrc`) + the operator-only standing-objectives backlog (`internal/objective`; `nilcore objective`), folded into `serve` behind `NILCORE_AUTONOMY`. **Cross-cutting (XC-T01..T06):** one $/rate meter, no transitive opt-in, model-blind policy, rebuild-on-boot, the `nilcore auto-approvals` revocation account, and objectives-operator-only — all asserted in code. Every pillar carries a `deps_test.go` leaf guard; the default binary is byte-identical when nothing is opted in; `make verify` + `make tui-verify` green; `go.mod` untouched (I6). **Pillar 8 (UOK — the unified orchestration kernel) — SHIPPED (default-on via `NILCORE_KERNEL`, §0 cutover authorized; `docs/ROADMAP-KERNEL.md`):** `internal/kernel` is one recursive `Run` over `Node`/`Envelope` that the three machines (single-task orchestrator + project loop + swarm) collapse onto — `run`/`build`/`swarm` become presets and the conversational router picks an envelope, not a machine. A pure-stdlib leaf importing no machine (`deps_test`-guarded — I1/I6); the machines inject as `RunFunc`/`Plan`/`Integrate` closures; the kernel never marks a node done (I2), appends nothing (I5), carries only structural data (I3/I7). All four entrypoints (run/build/swarm + the chat/serve drivers) route through `kernel.Run` via the `*ViaKernel` helpers behind `NILCORE_KERNEL` — now **DEFAULT-ON** (escape hatch `NILCORE_KERNEL=0` calls the legacy machine directly, byte-identical) and equivalence-proven (a harness asserts a kernel-routed run is event-for-event identical to legacy). `MaxDepth` defaults to 1 (legacy single-level fan-out); >1 is the new recursive capability. **UOK V2 (`internal/router`; `docs/ROADMAP-KERNEL-V2.md`) — SHIPPED:** the preset router the kernel was designed for — `router.Classify(goal)→run|build|swarm` + an `Oracle` seam (the `Decompose` preset is OPT-IN — `Classify` never returns it and `All()` excludes it) — backing `nilcore do -goal "…"`, one entry that routes a goal to the cheapest fitting preset and dispatches to that proven machine (the agent picks how to work; routing only orders the machine choice — the chosen machine still owns verify/gate/log). The `decompose` preset now **consumes** `kernel.Recursive` (`cmd/nilcore/decompose.go` — split → run each in its own worktree → merge verified branches into one re-verified tip), so the recursive engine is **no longer dormant**: `nilcore decompose` drives it and `router.Preset` includes `Decompose`. The roadmap still records why the *iterative* project-loop is NOT force-fit onto the one-shot recursive engine.
+
+---
+
+## Phase 17 — end-to-end audit remediation
+
+> **Status: active; `P17-T00` is the sole bootstrap task.** The operator explicitly
+> authorized promotion after the shipped queue was found empty. The complete baseline,
+> threat model, sequencing rationale, proof matrix, and release gate live in
+> [`docs/ROADMAP-PHASE-17.md`](ROADMAP-PHASE-17.md). This phase closes the confirmed
+> end-to-end audit findings; it does not smuggle in deploy, cloud, provider, identity, or
+> other `EXT` work.
+
+### P17-T00 — Promote the end-to-end audit remediation program · CONTRACT / SOLO
+- **Goal:** turn the operator-authorized audit findings into the canonical, dependency-ordered queue before implementation begins.
+- **Depends on:** —  **Owns:** `docs/TASKS.md`, `docs/ROADMAP-PHASE-17.md`, `CHANGELOG.md`.
+- **Acceptance criteria:**
+  - The roadmap records every confirmed finding, current evidence, required end state, non-goals, dependencies, and authoritative completion proof.
+  - The Master DAG and detailed specs define disjoint active ownership; tasks that reuse `cmd/nilcore`, `.github/workflows`, `internal/sandbox`, or frozen-adjacent packages are serialized explicitly.
+  - `internal/backend/backend.go`, `internal/channel/channel.go`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `go.mod`, and `Makefile` are untouched.
+  - No implementation is claimed by this documentation-only promotion.
+- **Verify:** `make verify`; `git diff --check`; a queue audit confirms P17-T01 is the lowest eligible implementation task only after this task merges.
+
+### P17-T01 — Fail-closed, durable, complete audit trail · I5 CONTRACT / SOLO
+- **Goal:** a run can never report verified success after its authoritative audit trail becomes incomplete or non-durable.
+- **Depends on:** P17-T00  **Owns:** `internal/{eventlog,agent,backend,super,session,server,project}/`, `cmd/nilcore/`, `docs/ARCHITECTURE.md` (`internal/backend/backend.go` is frozen and read-only).
+- **Acceptance criteria:**
+  - New logs are mode `0600`; an existing over-permissive log is tightened or opening fails closed. Torn-tail healing reports errors instead of silently ignoring them.
+  - A committed event is synchronized before the run may rely on it. Write, short-write, marshal, sync, store-mirror, and close failures retain their causal error and prevent a verified-success result.
+  - Every native model attempt emits one bounded, redacted terminal event for success, provider/transport failure, or cancellation; failed calls no longer disappear before `model_call`.
+  - Every command/front-door log lifecycle closes explicitly before reporting success; deferred cleanup may remain only as an idempotent backstop. The single, supervised, raced, swarm, watch/schedule, browser/desktop, chat, serve, and kernel-routed paths share one audit-health rule.
+  - `eventlog` exposes a host-key injection seam plus one bounded read-only snapshot verification/fold seam that checks and parses the exact same bytes. The result distinguishes whole-chain integrity from explicit authenticated epoch/range boundaries; one snapshot-level boolean may not retroactively bless an unkeyed prefix. Keys never enter prompts/logs; P17-T02/T03 consume the snapshot instead of reopening a path.
+  - An authenticated epoch can start with a genesis record anchoring a prior integrity-verified epoch's terminal hash. The anchor preserves append-only continuity but does not authenticate old bytes. Security-authorizing folds can select only authenticated ranges, giving P17-T05 a safe existing-install migration without rewriting history.
+  - Fault-injection tests prove failure at every persistence stage returns non-success, while cancellation/suspension semantics and the append-only chain remain intact.
+  - `docs/ARCHITECTURE.md` records the new I5 commit/health/snapshot/key-injection contract, including integrity-versus-authenticated-range semantics, in this PR.
+- **Verify:** package tests including `-race`; adversarial injected writer/sync/store tests; `make verify`.
+
+### P17-T02 — Same-snapshot authenticated verification-cache reuse · I2 CONTRACT / SOLO
+- **Goal:** cached GREEN is reusable only after authenticating the exact log bytes being trusted.
+- **Depends on:** P17-T01  **Owns:** `internal/verify/vcache/`, `docs/ARCHITECTURE.md`.
+- **Acceptance criteria:**
+  - The matching original cache record and chain/HMAC verification operate on one immutable byte snapshot through P17-T01's seam; scanning one handle and verifying a reopened path is forbidden. The record itself must fall inside an authenticated epoch/range.
+  - No pass memo is keyed only by mutable metadata such as size, mtime, inode, or path. Re-verification or a cryptographic byte identity binds every reuse to the authenticated snapshot.
+  - A persisted cache hit is served only from an HMAC-authenticated log. An unkeyed SHA chain may detect accidental corruption but cannot authorize cached GREEN; it recomputes the real verifier.
+  - A same-length rewrite with the original mtime restored, a forged matching cache record, truncation/regrowth, replacement, and concurrent append all fail closed to a real verifier run.
+  - A cache hit still traces to an original non-replay verifier pass; cache-generated events cannot bootstrap trust.
+  - Tests cover keyed, unkeyed, and mixed-prefix event logs; an authenticated genesis never makes a pre-genesis verifier record reusable. Race/concurrent lookup, missing/unreadable logs, and corruption diagnostics are covered.
+  - `docs/ARCHITECTURE.md` states that unkeyed logs never authorize persisted GREEN and identifies P17-T05 key provisioning as the fresh-install activation path.
+- **Verify:** adversarial regression tests (including restored-mtime tamper); `go test -race ./internal/verify/vcache`; `make verify`.
+
+### P17-T03 — Authoritative graduated-approval dollar accounting · POLICY CONTRACT / SOLO
+- **Goal:** make the dollar axis a real production fence rather than a test-injected zero, and record its exact semantics in the architecture contract.
+- **Depends on:** P17-T01, P17-T02, P17-T04  **Owns:** `internal/{policy,graapprove,meter,budget,blastbudget,project,forge}/`, `cmd/nilcore/`, `docs/ARCHITECTURE.md`.
+- **Acceptance criteria:**
+  - One host-side cost-source seam at the common graded-approver boundary returns `{id, usd, known}` for every live producer (promote, push/open-PR, self-authored binding, and future deploy). The frozen approver/backend contracts need not carry model accounting.
+  - `usd` is the metered task/run spend newly associated with the boundary—not the normally-zero API cost of clicking “open PR” or “promote.” Cumulative `GateEvidence.SpentUSD` remains display evidence and is never itself charged.
+  - The cost source uses a stable run/action idempotency ID and a monotonic ledger watermark. A known zero requires positive proof of no new metered spend; unknown cost cannot silently become zero and falls through to the human.
+  - Dollars are conservatively charged once at auto-approval grant (the spend already occurred); a later action failure does not credit them. Retries with the same ID cannot double-charge. Pre-grant refusals atomically roll back rate/irreversible reservations.
+  - Clause and blast ceilings consume the same amount, and the exact UTC-day total/idempotency set rebuilds from the HMAC-authenticated log after restart.
+  - Earned-trust and dollar/blast replay fold only P17-T01-authenticated ranges from the same immutable snapshot. Existing size/mtime-only trust memos are removed; pre-genesis outcomes/grants never authorize an action, and unknown spend in a migrated current-day prefix conservatively exhausts auto-approval until the next UTC window.
+  - Concurrent approvals cannot overspend. Negative, NaN, infinite, regressing-ledger, duplicated, and stale cost inputs fail closed.
+  - Human-only behavior stays available when costing is unknown; default-off auto-approval remains byte/event compatible.
+  - `docs/ARCHITECTURE.md` defines known/unknown, charge-at-grant, idempotency, authenticated-range restart replay, mixed-prefix liability, and human fallback in the same serialized PR.
+- **Verify:** unit, concurrency, restart-replay, and production-wiring E2E tests; `go test -race ./internal/graapprove ./internal/blastbudget ./cmd/nilcore`; `make verify`.
+
+### P17-T04 — Reproducible sandbox images and image supply-chain CI
+- **Goal:** make the images described by the project buildable, patched, reproducible, and continuously exercised.
+- **Depends on:** P17-T02  **Owns:** `images/sandbox/`, `images/sandbox-desktop/`, `.github/workflows/`, `test/sandbox-image-e2e.sh`.
+- **Acceptance criteria:**
+  - Both Dockerfiles use the project Go floor or newer, immutable base digests, deterministic OS-package sources/versions, a non-root runtime, and no mutable `latest` reference in a trusted build input.
+  - Dockerfile-specific deny-by-default context filters admit only required tracked source. A synthetic `.env`/`.nilcore`/log/key placed in the repository root is absent from the sent context, builder cache/history, and exported layers.
+  - The coding/browser image contains and separately smokes `git`, `go`, `make`, pinned `golangci-lint`, Chromium, `nilcore-browser`, and the trusted `nilcore egress-gateway` implementation required by hard egress.
+  - Its non-root final stage carries the checksum-verified NilCore module cache/tooling needed to run the repository's full `make verify` with networking disabled; lint must execute, not warn-and-skip.
+  - The desktop image contains and separately smokes its minimal Xvfb/window-manager, input, capture, AT-SPI/accessibility, and `nilcore-desktop` stack; it is not enlarged with unrelated coding/browser tools.
+  - CI builds both images from the real repository context, scans them for reachable/high-severity vulnerabilities, and proves non-root identity, writable workdir, read-only host mounts, and default-deny networking under both Docker and Podman integration lanes.
+  - Container-confinement tests run against the built NilCore image, not an unrelated generic Debian image.
+  - Every GitHub Action is pinned to a full commit SHA with its human-readable release noted. Automated dependency updates remain review-gated.
+  - A manually gated workflow can publish commit-addressed GHCR multi-platform manifests for both images from protected `main` and emit their immutable digests. P17-T04 performs no registry write without a separate approval; P17-T05 owns the approved publication-and-consumption handoff.
+- **Verify:** local Docker/Podman build where available; mandatory Linux CI build/smoke/scan; workflow validation; `make verify`.
+
+### P17-T05 — Runnable immutable defaults and truthful sandbox doctor · CONFIG/I3 CONTRACT / SOLO
+- **Goal:** a fresh configuration either has a demonstrably runnable sandbox/verifier or reports not-ready with a precise repair.
+- **Depends on:** P17-T03, P17-T04  **Owns:** `internal/{onboard,sandbox,secrets}/`, `cmd/nilcore/`, `.github/workflows/`, `docs/{ARCHITECTURE,PREREQUISITES}.md`.
+- **Acceptance criteria:**
+  - After a separate publication approval, the P17-T04 workflow publishes from its merged source commit; both registry-reported digests are recorded in source. General coding/browser and contained-desktop defaults use those content-addressed references—no trusted runtime default remains on `latest`.
+  - Existing explicit image choices are preserved through a tested config migration documented in `docs/PREREQUISITES.md`.
+  - Fresh `nilcore init` generates a cryptographically random audit-HMAC key, stores only its reference in config, and places the value solely in the selected `SecretStore`; no plaintext key reaches disk, environment dumps, prompts, logs, or images.
+  - Existing unkeyed installs get an explicit, tested migration: integrity-verify the old epoch, generate/store the key, start a new authenticated epoch anchored to the old terminal hash, and leave the old file unchanged. The authenticated-range boundary is explicit: pre-genesis verifier/trust/approval/cost events remain historical only and never authorize new GREEN reuse or auto-approval.
+  - Migration starts earned trust at zero for security-authorizing decisions and records an authenticated conservative liability boundary. If the unkeyed prefix overlaps the current UTC budget day, dollar/rate auto-approval remains exhausted until the next UTC window; ordinary human-gated operation remains available.
+  - Every front door resolves and injects the audit key through P17-T01's host-side seam. Missing/unreadable key material makes authenticated-cache/auto-approval readiness fail closed while ordinary human-gated, uncached operation remains available.
+  - Runtime capability distinguishes “CLI on PATH” from daemon/socket usability. Default doctor is non-mutating and inspects a local digest; `doctor --check` may pull the immutable digest and then proves inspect/run, non-root execution, required tools, and the configured check command in a disposable mount.
+  - `nilcore doctor` includes sandbox readiness in its exit status; a stopped daemon, locally absent image in non-network mode, unpullable digest in `--check` mode, wrong architecture, missing toolchain, or unusable verifier returns non-zero.
+  - Namespace-capable hosts are probed with a real harmless execution, not kernel-feature inference alone. Diagnostics identify the selected backend and an actionable remediation without leaking host data.
+  - Unit probes are injected/hermetic; mandatory Docker and Podman jobs exercise the real runtime and immutable defaults in CI. The workflow is generic enough that P17-T06's later sandbox tests cannot silently fall outside it.
+  - `docs/ARCHITECTURE.md` and `docs/PREREQUISITES.md` define image migration, doctor network modes, SecretStore key provisioning, authenticated epoch/range migration, conservative opening state, and the safe degraded path in this PR.
+- **Verify:** doctor table tests and live CI matrix; container/namespace integration tests; `make verify`.
+
+### P17-T06 — Namespace least-visibility and enforced egress · I4 CONTRACT / SOLO
+- **Goal:** remove the two documented places where sandbox safety depends on visibility or cooperation instead of an enforced boundary.
+- **Depends on:** P17-T05  **Owns:** `internal/sandbox/`, `cmd/nilcore/`, `.github/workflows/`, `docs/ARCHITECTURE.md`.
+- **Acceptance criteria:**
+  - Namespace execution cannot read arbitrary host-home, sibling-worktree, config, keychain-export, or temporary files. It sees only the worktree, an isolated scratch/home, and the minimal runtime/toolchain surface required to execute.
+  - If a minimal namespace root cannot be constructed safely, auto selection fails closed to the container backend; it never exposes a read-only view of the whole host as the default.
+  - Requested egress profiles are kernel/proxy enforced. A namespace path that cannot enforce the allowlist fails closed or selects the enforcing container path—warning-only/cooperative egress is not accepted.
+  - Synthetic-secret, symlink/race, network-deny, allowlisted-host, DNS/rebinding, cancellation, and fallback tests run mandatorily on Linux against namespace plus Docker/Podman enforcement.
+  - The separate macOS host-control tier and its explicit approval/allowlist relaxation are unchanged.
+  - `docs/ARCHITECTURE.md` records the enforced I4 visibility/egress selection contract and its explicit host-control exception in the same PR.
+- **Verify:** `NILCORE_SANDBOX_MUST_RUN=1` Linux adversarial suite; container fallback E2E; `go test -race ./internal/sandbox ./cmd/nilcore`; `make verify`.
+
+### P17-T07 — Decompose front-door and native-loop hotspots
+- **Goal:** make the two largest change hotspots reviewable without changing behavior, authority, or frozen contracts.
+- **Depends on:** P17-T01, P17-T03, P17-T06  **Owns:** `cmd/nilcore/`, `internal/backend/` (`internal/backend/backend.go` is frozen and read-only).
+- **Acceptance criteria:**
+  - `cmd/nilcore/main.go` is split into cohesive command/bootstrap/runtime units; `internal/backend/native.go` is split into cohesive prompt/model/tool-loop units. No resulting production file exceeds 1,200 lines without a documented exception.
+  - The `backend.CodingBackend` contract, `Task`, `Result`, event schema, flags, defaults, exit codes, prompts, tool schemas, and cancellation/suspension behavior do not change.
+  - Golden CLI snapshots and the kernel-equivalence harness cover every moved front door; native-loop transcripts cover success, tool use, model failure, cancellation, steering, compaction, and truncation.
+  - Dependency guards remain downward-only; no new module dependency or exported surface is introduced merely to move code.
+- **Verify:** byte/event/transcript equivalence tests; full `-race`; `make verify`; `make tui-verify`; lint.
+
+### P17-T08 — Verification depth, fuzz, race, coverage, performance, and provider gates
+- **Goal:** turn the audit's test-depth gaps into repeatable gates rather than one-off measurements.
+- **Depends on:** P17-T01..P17-T07  **Owns:** `.github/workflows/`, `test/`, `eval/quality/`.
+- **Acceptance criteria:**
+  - This is a proof-only task: production Go, image, config, and contract sources are read-only. Cross-package fuzz/benchmark/integration harnesses live under `eval/quality/`; any newly exposed production seam requires a new task rather than being smuggled into the gate.
+  - CI runs `go test -race ./...`, not only a hand-picked subset, and retains the tagged TUI, Linux namespace, real container, browser, and four-target `CGO_ENABLED=0` lanes.
+  - Deterministic uncached coverage is authoritative on the Linux default-tag profile (which compiles and exercises the Linux sandbox). Overall statement coverage reaches at least 78%; `eventlog`, `verify/vcache`, `graapprove`, and sandbox selection/policy code each reach at least 85%, with no generated-file exclusion tricks. Darwin/Windows cross-build and native-macOS tests remain separate evidence rather than being misleadingly merged into that percentage.
+  - Native fuzz targets cover event decoding/chain verification, vcache records, gate evidence/redaction/cost inputs, and egress/profile parsing. CI runs a bounded deterministic corpus smoke; a scheduled lane runs longer.
+  - Benchmarks cover event append/verify, vcache hit/miss, policy costing, and front-door startup/selection. Results are archived and a documented, noise-tolerant regression policy blocks material degradation.
+  - A contained desktop E2E is automated. Native real-desktop host control remains manual and is named as such because CI must not silently exercise an operator's desktop.
+  - A protected, manually triggered/scheduled live-provider smoke makes one bounded minimal request through Anthropic, OpenAI, OpenRouter, and one operator-configured OpenAI-compatible endpoint. PR CI stays hermetic; the live job uses environment-scoped secrets, never prints them, and cannot report success by silently skipping a required credential/endpoint—missing authority blocks that release evidence explicitly.
+  - The quality scripts themselves have fail-closed tests: missing coverage, skipped integration prerequisites, missing benchmark output, or an unavailable mandatory sandbox makes the job red.
+- **Verify:** every new CI command locally where platform permits; workflow runs green; `make verify`; `make tui-verify`; lint; full race; coverage and fuzz gates.
+
+### P17-T09 — Architecture/docs and technical closure audit · CONTRACT / SOLO
+- **Goal:** prove every implemented Phase-17 requirement against current state, reconcile the contracts, and produce a release-candidate handoff without claiming the release already happened.
+- **Depends on:** P17-T01..P17-T08  **Owns:** `docs/{TASKS,ARCHITECTURE,PREREQUISITES,REFERENCE,ROADMAP-PHASE-17}.md`, `README.md`, `STATE.md`, `SECURITY.md`, `CHANGELOG.md`.
+- **Acceptance criteria:**
+  - The roadmap's requirement-by-requirement technical closure matrix cites code, tests, CI runs, candidate image digests, doctor output, and commands for every finding. “No failure observed” is not proof; RC/source-closure rows remain pending P17-T10/P17-T11 and final-publication rows remain pending the post-task program gate.
+  - Architecture and prerequisite claims match enforcement: audit durability, cache trust, dollar semantics, immutable defaults, runtime probes, namespace visibility, egress, and residual host-control risk.
+  - `SECURITY.md` documents supported versions, vulnerability reporting, the sandbox/host-control boundary, and explicit residual risks without overstating prompt-injection guarantees.
+  - P17-T01..P17-T08 are merged with one CHANGELOG entry each. TASKS and the roadmap say “release candidate pending,” not “shipped.” README/STATE/REFERENCE metrics are regenerated from the live tree.
+  - Latest `main` passes `make verify`, TUI, lint, full race, coverage/fuzz/benchmark gates, Linux/container/browser/desktop E2Es, vulnerability scans, and four-platform CGO-free release builds.
+  - Before merge, no P17 branch/PR other than `task/P17-T09` is open; no unresolved review, skipped mandatory lane, or undocumented residual remains.
+- **Verify:** the technical closure matrix plus all gates above on rebased `main`; release publication is not claimed.
+
+### P17-T10 — Prepare staged release-candidate publication and install-attestation gate
+- **Goal:** make exact RC publication and attestation fail-closed and ready for a separately approved post-merge program gate, without publishing from the task branch.
+- **Depends on:** P17-T09  **Owns:** `.github/workflows/release.yml`, `test/release-p17-e2e.sh`, `docs/ROADMAP-PHASE-17.md`, `CHANGELOG.md`.
+- **Acceptance criteria:**
+  - The branch adds only release workflow/test/roadmap/changelog preparation; every source surface remains **RC publication pending**. Before merge, no P17 branch/PR other than `task/P17-T10` is open and the exact merge is human-approved.
+  - The workflow accepts an exact human-approved RC tag and two already-tested image digests, labels/promotes those manifests by digest, and never rebuilds a different trusted image.
+  - Its draft stage fails closed unless all four CGO-free binaries, checksums, SBOM/vulnerability evidence, and image manifests are complete and mutually consistent.
+  - `test/release-p17-e2e.sh` can install a staged draft candidate in a clean environment, verify checksum/version identity, load a fresh config, and run live `nilcore doctor --check` plus a harmless sandboxed verifier against the RC digest. Publication is unreachable until that gate passes; a separate public-endpoint identity probe follows publication.
+  - The protected Anthropic/OpenAI/OpenRouter/compatible smoke is mandatory in the release gate. Missing credentials/endpoints are an explicit blocker, never a skip.
+  - Tests prove failed staging/install/provider prerequisites prevent publication, while a failed post-publication public probe makes the RC program gate fail and blocks P17-T11. The handoff names the exact post-merge approvals and evidence P17-T11 requires; T10 itself publishes nothing and claims neither RC nor final release success.
+- **Verify:** exact-branch workflow dry run and fail-closed harness tests; `make verify`; no registry, tag, or release write is part of task acceptance.
+
+### P17-T11 — Attest candidate, close the implementation queue, and hand off the final release · CONTRACT / SOLO / LAST
+- **Goal:** record the successful candidate evidence, close the source-of-truth implementation state, and define the final human-gated release handoff from an unchanged runtime tree.
+- **Depends on:** P17-T10  **Owns:** `docs/{TASKS,ROADMAP-PHASE-17,REFERENCE}.md`, `README.md`, `STATE.md`, `SECURITY.md`, `CHANGELOG.md`.
+- **Acceptance criteria:**
+  - Work may not begin until the separately approved post-P17-T10 RC publication/fresh-install program gate has succeeded; a merged workflow definition without successful run evidence is insufficient.
+  - The closure matrix records P17-T10's exact RC tag/run/assets/digests and fresh-install/provider evidence. No release row is marked proven from workflow definition or intent alone.
+  - The task changes documentation/release metadata only: it prepares the changelog/version boundary without claiming publication, updates version-independent security support policy plus live metrics, and makes no runtime/image/workflow change after the tested candidate.
+  - Before merge, no P17 branch/PR other than `task/P17-T11` is open; the exact merge is separately human-approved. Once merged, every queued P17 implementation task is Done, while all source status surfaces say **implementation complete; final release pending**—never “shipped” or “upgraded.”
+  - The handoff names the exact runtime tree, two attested image digests, proposed final tag/release targets, required approvals, and post-publication probes. Those after-merge operations are the roadmap §7 program gate, not retroactive task acceptance criteria.
+  - The RC-backed implementation rating is recalculated without presenting it as the final published-project rating. Final release failure leaves the overall upgrade goal incomplete but does not rewrite the truth of already-merged task evidence.
+- **Verify:** successful attested RC evidence; docs-only diff; full gate on rebased `main`; no final publication is claimed.
 
 ---
 

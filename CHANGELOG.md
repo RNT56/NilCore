@@ -16,6 +16,8 @@ On a release, the maintainer moves the accumulated `[Unreleased]` entries into a
 
 ## [Unreleased]
 
+- **P17-T00** — Promote the operator-authorized Phase 17 end-to-end audit-remediation program: a dependency-ordered queue and proof roadmap for fail-closed audit durability, tamper-proof verifier-cache reuse, authoritative auto-approval dollars, reproducible/runnable sandbox images, truthful readiness, least-visible enforced sandboxing, verification depth, maintainability, and final release closure. _Owns:_ `docs/TASKS.md`, `docs/ROADMAP-PHASE-17.md`, `CHANGELOG.md`. _(Phase 17)_
+
 ## [1.2.0] — 2026-07-12
 
 NilCore now presents as one serious coding agent across conversation, single-task, project,
